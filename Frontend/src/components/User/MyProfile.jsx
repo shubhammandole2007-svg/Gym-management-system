@@ -3,6 +3,8 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import userService from "../../services/user/userService";
 import "./MyProfile.css";
 
+import { TbLockPassword } from "react-icons/tb";
+
 const initialForm = {
   fullName: "",
   email: "",
@@ -590,7 +592,7 @@ const MyProfile = () => {
       <div className="profile-password-card">
         <div className="profile-password-info">
           <div className="profile-password-icon">
-            <i className="fas fa-lock"></i>
+            <TbLockPassword />
           </div>
 
           <div>
