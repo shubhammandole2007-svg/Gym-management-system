@@ -44,13 +44,11 @@ const trainerRoutes = require("./Routes/trainerRouter");
 const membershipRoutes = require("./Routes/membershipRouter");
 const bookingRoutes = require("./Routes/bookingRouter");
 const membershipAssignmentRoutes = require("./Routes/membershipAssigmnetRouter");
-const paymentRoutes = require("./Routes/PaymentRouter");
 
 // ==========================================
 // USER ROUTES
 // ==========================================
 const userRouter = require("./Routes/userRouter");
-const userProgramRoutes = require("./Routes/userProgramRouter");
 const userDashboardRoutes = require("./Routes/userDashboardRouter");
 const userDietRoutes = require("./Routes/userDietRoutes");
 const bmiRoutes = require("./Routes/bmiRouter");
@@ -137,14 +135,12 @@ app.use("/api/trainers", trainerRoutes);
 app.use("/api/memberships", membershipRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/membership-assignment", membershipAssignmentRoutes);
-app.use("/api/payments", paymentRoutes);
 
 // ==========================================
 // USER API ROUTES
 // ==========================================
 app.use("/api/users", userRouter);
 app.use("/api/user-dashboard", userDashboardRoutes);
-app.use("/api/user-programs", userProgramRoutes);
 app.use("/api/user", userDietRoutes);
 app.use("/api/bmi", bmiRoutes);
 

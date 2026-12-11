@@ -1,6 +1,5 @@
 const User = require("../models/user.model");
 const Membership = require("../models/membership.model");
-const Payment = require("../models/Payment.model");
 const Trainer = require("../models/trainers.model");
 
 // ======================================
@@ -8,12 +7,6 @@ const Trainer = require("../models/trainers.model");
 // ======================================
 exports.getAdminDashboard = async (req, res, next) => {
   try {
-    const now = new Date();
-
-    const currentMonthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-
-    const nextMonthStart = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-
     // ==================================
     // MEMBER AND TRAINER COUNTS
     // ==================================
@@ -60,99 +53,6 @@ exports.getAdminDashboard = async (req, res, next) => {
     });
 
     // ==================================
-    // CURRENT MONTH REVENUE
-    // ==================================
-
-    const monthlyRevenueResult = await Payment.aggregate([
-      {
-        $match: {
-          createdAt: {
-            $gte: currentMonthStart,
-            $lt: nextMonthStart,
-          },
-          status: {
-            $in: ["Paid", "Completed", "Success"],
-          },
-        },
-      },
-      {
-        $group: {
-          _id: null,
-          totalRevenue: {
-            $sum: "$amount",
-          },
-        },
-      },
-    ]);
-
-    const monthlyRevenue = monthlyRevenueResult[0]?.totalRevenue || 0;
-
-    // ==================================
-    // LAST 12 MONTHS REVENUE
-    // ==================================
-
-    const twelveMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 11, 1);
-
-    const revenueRecords = await Payment.aggregate([
-      {
-        $match: {
-          createdAt: {
-            $gte: twelveMonthsAgo,
-            $lt: nextMonthStart,
-          },
-          status: {
-            $in: ["Paid", "Completed", "Success"],
-          },
-        },
-      },
-      {
-        $group: {
-          _id: {
-            year: { $year: "$createdAt" },
-            month: { $month: "$createdAt" },
-          },
-          revenue: {
-            $sum: "$amount",
-          },
-        },
-      },
-    ]);
-
-    const monthNames = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
-    ];
-
-    const monthlyRevenueData = [];
-
-    for (let i = 0; i < 12; i++) {
-      const date = new Date(now.getFullYear(), now.getMonth() - 11 + i, 1);
-
-      const year = date.getFullYear();
-      const month = date.getMonth() + 1;
-
-      const record = revenueRecords.find(
-        (item) => item._id.year === year && item._id.month === month,
-      );
-
-      monthlyRevenueData.push({
-        month: monthNames[date.getMonth()],
-        year,
-        revenue: record?.revenue || 0,
-      });
-    }
-
-    // ==================================
     // RECENT MEMBERS
     // ==================================
 
@@ -178,12 +78,9 @@ exports.getAdminDashboard = async (req, res, next) => {
           totalMembers,
           totalTrainers,
           activeMemberships,
-          monthlyRevenue,
         },
 
         membershipDistribution,
-
-        monthlyRevenue: monthlyRevenueData,
 
         recentMembers,
       },
