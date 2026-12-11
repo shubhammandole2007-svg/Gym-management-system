@@ -144,7 +144,7 @@ const Footer = () => {
           <Link to="/terms">Terms & Conditions</Link>
         </div>
 
-        <a href="#top" className="back-to-top">
+        <a href="#" className="back-to-top">
           BACK TO TOP <FaArrowRight />
         </a>
       </div>
