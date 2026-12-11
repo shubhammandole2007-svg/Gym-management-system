@@ -1,0 +1,676 @@
+/* MAIN PAGE */
+
+.pricing-page {
+  background: #080808;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  overflow: hidden;
+}
+
+.pricing-page * {
+  box-sizing: border-box;
+}
+
+.pricing-page img {
+  display: block;
+  width: 100%;
+}
+
+.pricing-page a {
+  text-decoration: none;
+}
+
+.pricing-label {
+  color: #fa6102;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* HERO SECTION */
+
+.pricing-hero {
+  min-height: 410px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600")
+    center / cover no-repeat;
+  isolation: isolate;
+}
+
+.pricing-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.96),
+    rgba(0, 0, 0, 0.65),
+    rgba(0, 0, 0, 0.3)
+  );
+}
+
+.pricing-hero-content {
+  width: 86%;
+  max-width: 1350px;
+  margin: auto;
+  padding: 70px 0;
+}
+
+.pricing-hero h1 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(55px, 7vw, 85px);
+  font-weight: 900;
+  line-height: 0.95;
+  margin: 20px 0;
+}
+
+.pricing-hero h1 span {
+  color: #fa6102;
+}
+
+.pricing-hero-content > p {
+  max-width: 470px;
+  color: #ccc;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.pricing-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 30px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.pricing-breadcrumb a {
+  color: #fff;
+}
+
+.pricing-breadcrumb svg,
+.pricing-breadcrumb span {
+  color: #fa6102;
+}
+
+/* INTRO SECTION */
+
+.pricing-intro {
+  padding: 85px 7% 45px;
+  text-align: center;
+}
+
+.pricing-intro h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(45px, 5vw, 65px);
+  line-height: 0.98;
+  margin: 17px 0;
+}
+
+.pricing-intro h2 span {
+  color: #fa6102;
+}
+
+.pricing-intro > p {
+  max-width: 520px;
+  margin: 20px auto 30px;
+  color: #999;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* BILLING TOGGLE */
+
+.billing-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 4px;
+}
+
+.billing-toggle button {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 13px 22px;
+  color: #aaa;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.billing-toggle button.active {
+  background: #fa6102;
+  color: #fff;
+  border-radius: 3px;
+}
+
+.save-badge {
+  margin-left: 8px;
+  font-size: 8px;
+  color: #fff;
+}
+
+/* PRICING CARDS */
+
+.pricing-plans-section {
+  padding: 35px 7% 100px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  align-items: stretch;
+}
+
+.pricing-card {
+  position: relative;
+  padding: 40px 27px 30px;
+  background: #111;
+  border: 1px solid #292929;
+  transition: 0.3s;
+
+  /* Important for button alignment */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.pricing-card:hover {
+  transform: translateY(-8px);
+  border-color: #fa6102;
+}
+
+.pricing-card.popular-plan {
+  border: 1px solid #fa6102;
+  background: #171010;
+}
+
+.popular-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #fa6102;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.pricing-card-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  background: #252020;
+  color: #fa6102;
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+
+.pricing-card h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.plan-description {
+  color: #999;
+  font-size: 10px;
+  line-height: 1.8;
+  min-height: 38px;
+}
+
+.plan-price {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 25px;
+}
+
+.currency {
+  color: #fa6102;
+  font-size: 22px;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.price-number {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(38px, 4vw, 52px);
+  font-weight: 800;
+}
+
+.price-duration {
+  color: #999;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.pricing-divider {
+  height: 1px;
+  background: #333;
+  margin: 25px 0;
+}
+
+.pricing-card h4 {
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.pricing-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pricing-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+  color: #ccc;
+  font-size: 10px;
+}
+
+.feature-check {
+  color: #fa6102;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.feature-cross {
+  color: #666;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.disabled-feature {
+  color: #666;
+}
+
+.pricing-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  min-height: 50px;
+
+  background: #fa6102;
+  color: #fff;
+
+  padding: 16px 18px;
+  margin-top: auto;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  transition: 0.3s;
+  flex-shrink: 0;
+}
+
+.pricing-button:hover {
+  background: #fff;
+  color: #fa6102;
+}
+
+/* BENEFITS SECTION */
+
+.pricing-benefits {
+  padding: 100px 7%;
+  background: #111;
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.pricing-benefits-image {
+  height: 510px;
+  overflow: hidden;
+}
+
+.pricing-benefits-image img {
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.8);
+}
+
+.pricing-benefits-content h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(45px, 5vw, 65px);
+  line-height: 0.98;
+  margin: 17px 0;
+}
+
+.pricing-benefits-content h2 span {
+  color: #fa6102;
+}
+
+.pricing-benefits-content > p {
+  color: #999;
+  font-size: 11px;
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+
+.pricing-benefit-item {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.pricing-benefit-item > svg {
+  color: #fa6102;
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pricing-benefit-item h3 {
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.pricing-benefit-item p {
+  font-size: 10px;
+  color: #999;
+  line-height: 1.7;
+}
+
+/* BUTTON */
+
+.pricing-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: #fa6102;
+  border: 1px solid #fa6102;
+  color: #fff;
+  padding: 16px 23px;
+  margin-top: 15px;
+  font-size: 10px;
+  font-weight: 800;
+  transition: 0.3s;
+}
+
+.pricing-primary-btn:hover {
+  background: transparent;
+  color: #fa6102;
+}
+
+/* FAQ SECTION */
+
+.pricing-faq {
+  padding: 100px 7%;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 70px;
+  align-items: start;
+}
+
+.pricing-faq-heading h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(40px, 4vw, 55px);
+  line-height: 0.98;
+  margin: 17px 0;
+}
+
+.pricing-faq-heading h2 span {
+  color: #fa6102;
+}
+
+.pricing-faq-heading > p {
+  color: #999;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: #111;
+  border: 1px solid #292929;
+  transition: 0.3s;
+}
+
+.faq-item.faq-open {
+  border-color: #fa6102;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-question > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.faq-question svg {
+  color: #fa6102;
+  flex-shrink: 0;
+}
+
+.faq-icon {
+  color: #fa6102;
+  font-size: 23px;
+}
+
+.faq-answer {
+  padding: 0 20px 20px 45px;
+}
+
+.faq-answer p {
+  color: #999;
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+/* CTA SECTION */
+
+.pricing-cta {
+  min-height: 430px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=1600")
+    center / cover no-repeat;
+  isolation: isolate;
+}
+
+.pricing-cta-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.96),
+    rgba(0, 0, 0, 0.7),
+    rgba(0, 0, 0, 0.3)
+  );
+}
+
+.pricing-cta-content {
+  width: 86%;
+  max-width: 1300px;
+  margin: auto;
+  padding: 75px 0;
+}
+
+.pricing-cta-content h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(48px, 6vw, 75px);
+  line-height: 0.95;
+  margin: 17px 0;
+}
+
+.pricing-cta-content h2 span {
+  color: #fa6102;
+}
+
+.pricing-cta-content > p {
+  color: #ccc;
+  max-width: 470px;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 20px 0;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pricing-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .pricing-benefits {
+    gap: 35px;
+    padding: 80px 5%;
+  }
+
+  .pricing-faq {
+    gap: 35px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .pricing-hero {
+    min-height: 350px;
+    background-position: 60% center;
+  }
+
+  .pricing-hero h1 {
+    font-size: 55px;
+  }
+
+  .pricing-hero-content {
+    width: 90%;
+  }
+
+  .pricing-intro {
+    padding: 60px 6% 35px;
+  }
+
+  .pricing-intro h2 {
+    font-size: 48px;
+  }
+
+  .billing-toggle {
+    width: 100%;
+  }
+
+  .billing-toggle button {
+    flex: 1;
+    padding: 12px 8px;
+    font-size: 9px;
+  }
+
+  .save-badge {
+    display: block;
+    margin: 5px 0 0;
+  }
+
+  .pricing-plans-section {
+    padding: 25px 6% 65px;
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .pricing-card:last-child {
+    grid-column: auto;
+  }
+
+  .pricing-card {
+    padding: 35px 22px 25px;
+  }
+
+  .pricing-benefits {
+    grid-template-columns: 1fr;
+    padding: 65px 6%;
+    gap: 35px;
+  }
+
+  .pricing-benefits-image {
+    height: 340px;
+  }
+
+  .pricing-benefits-content h2 {
+    font-size: 48px;
+  }
+
+  .pricing-faq {
+    grid-template-columns: 1fr;
+    padding: 65px 6%;
+    gap: 30px;
+  }
+
+  .pricing-faq-heading h2 {
+    font-size: 45px;
+  }
+
+  .faq-question {
+    padding: 16px;
+    font-size: 10px;
+  }
+
+  .faq-answer {
+    padding-left: 43px;
+  }
+
+  .pricing-cta {
+    min-height: 370px;
+    background-position: 60% center;
+  }
+
+  .pricing-cta-content {
+    width: 90%;
+  }
+
+  .pricing-cta-content h2 {
+    font-size: 48px;
+  }
+}

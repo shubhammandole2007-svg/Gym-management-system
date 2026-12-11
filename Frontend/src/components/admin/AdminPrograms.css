@@ -1,0 +1,655 @@
+/* ==============================
+   ADMIN PROGRAMS
+============================== */
+
+.admin-programs {
+  padding: 35px;
+  min-height: 100vh;
+  background: #0d0d0d;
+  color: #fff;
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.admin-programs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.admin-programs-label {
+  color: #ff6b00;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.admin-programs-header h1 {
+  font-size: 30px;
+  margin: 10px 0;
+  font-weight: 900;
+  color: #fff;
+}
+
+.admin-programs-header p {
+  color: #999;
+}
+
+/* BUTTONS */
+
+.admin-add-program-btn,
+.admin-save-btn {
+  background: #ff6b00;
+  color: white;
+  border: 1px solid #ff6b00;
+  padding: 14px 22px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.admin-add-program-btn:hover,
+.admin-save-btn:hover {
+  background: transparent;
+  color: #ff6b00;
+}
+
+/* ==============================
+   STATISTICS
+============================== */
+
+.admin-program-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.admin-stat-card {
+  background: #181818;
+  padding: 22px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid #292929;
+  transition: 0.3s ease;
+}
+
+.admin-stat-card:hover {
+  border-color: #ff6b00;
+  transform: translateY(-3px);
+}
+
+.admin-stat-card > svg {
+  font-size: 30px;
+  color: #ff6b00;
+}
+
+.admin-stat-card h2 {
+  font-size: 27px;
+  margin: 0;
+  color: #fff;
+}
+
+.admin-stat-card p {
+  color: #999;
+  margin: 5px 0 0;
+}
+
+/* ==============================
+   TOOLBAR
+============================== */
+
+.admin-program-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.admin-program-search {
+  background: #181818;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 6px;
+  width: 350px;
+  border: 1px solid #333;
+  transition: 0.3s;
+}
+
+.admin-program-search:focus-within {
+  border-color: #ff6b00;
+}
+
+.admin-program-search svg {
+  color: #ff6b00;
+}
+
+.admin-program-search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  background: transparent;
+  color: #fff;
+}
+
+.admin-program-search input::placeholder {
+  color: #888;
+}
+
+.admin-program-toolbar select {
+  padding: 12px 15px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #181818;
+  color: #fff;
+  outline: none;
+  cursor: pointer;
+}
+
+.admin-program-toolbar select:focus {
+  border-color: #ff6b00;
+}
+
+.admin-program-toolbar select option {
+  background: #181818;
+  color: #fff;
+}
+
+/* ==============================
+   PROGRAM TABLE
+============================== */
+
+.admin-program-table-wrapper {
+  background: #181818;
+  border-radius: 10px;
+  overflow-x: auto;
+  border: 1px solid #292929;
+}
+
+.admin-program-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.admin-program-table th {
+  background: #222;
+  text-align: left;
+  padding: 18px 15px;
+  font-size: 12px;
+  color: #ff781a;
+  letter-spacing: 0.7px;
+}
+
+.admin-program-table td {
+  padding: 16px 15px;
+  border-top: 1px solid #292929;
+  font-size: 13px;
+  color: #ccc;
+  vertical-align: middle;
+}
+
+.admin-program-table tbody tr {
+  transition: 0.2s ease;
+}
+
+.admin-program-table tbody tr:hover {
+  background: #222;
+}
+
+/* PROGRAM INFO */
+
+.admin-program-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 230px;
+}
+
+.admin-program-info img {
+  width: 65px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #333;
+  flex-shrink: 0;
+}
+
+.admin-program-info h4 {
+  margin: 0 0 5px;
+  font-size: 13px;
+  color: #fff;
+}
+
+.admin-program-info p {
+  margin: 0;
+  color: #999;
+  font-size: 11px;
+  max-width: 220px;
+}
+
+/* ==============================
+   PROGRAM STATUS
+============================== */
+
+.program-status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.program-status.active {
+  background: rgba(22, 163, 106, 0.15);
+  color: #39d98a;
+  border: 1px solid rgba(22, 163, 106, 0.25);
+}
+
+.program-status.inactive {
+  background: rgba(230, 57, 53, 0.15);
+  color: #ff7070;
+  border: 1px solid rgba(230, 57, 53, 0.25);
+}
+
+/* ==============================
+   ACTION BUTTONS
+============================== */
+
+.admin-program-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+/* Common button style */
+
+.admin-program-actions button {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px;
+  padding: 0 !important;
+  margin: 0;
+
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+
+  border: none !important;
+  border-radius: 7px;
+  cursor: pointer;
+
+  color: #fff !important;
+  font-size: 17px;
+  line-height: 1;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+/* React Icons */
+
+.admin-program-actions button svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
+  color: #fff;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+/* Edit Button */
+
+.admin-program-actions .edit-btn {
+  background: #2878d0 !important;
+}
+
+.admin-program-actions .edit-btn:hover {
+  background: #155da9 !important;
+  transform: translateY(-3px);
+}
+
+/* Status Button */
+
+.admin-program-actions .status-btn {
+  background: #555 !important;
+}
+
+.admin-program-actions .status-btn:hover {
+  background: #ff6b00 !important;
+  transform: translateY(-3px);
+}
+
+/* DELETE BUTTON */
+
+.admin-program-actions button.delete-btn {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  background: #dc2626 !important;
+  color: #ffffff !important;
+
+  border: none !important;
+  border-radius: 7px !important;
+  padding: 0 !important;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* Dustbin icon */
+.admin-program-actions button.delete-btn svg {
+  width: 19px !important;
+  height: 19px !important;
+
+  display: block !important;
+
+  fill: currentColor !important;
+  color: #ffffff !important;
+
+  flex-shrink: 0;
+}
+
+.admin-program-actions button.delete-btn:hover {
+  background: #991b1b !important;
+  transform: translateY(-3px);
+}
+
+/* Button focus */
+
+.admin-program-actions button:focus-visible {
+  outline: 2px solid #ff6b00;
+  outline-offset: 3px;
+}
+
+/* Button active */
+
+.admin-program-actions button:active {
+  transform: scale(0.94);
+}
+
+/* ==============================
+   LOADING & EMPTY
+============================== */
+
+.admin-loading,
+.admin-empty {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+}
+
+/* ==============================
+   MODAL
+============================== */
+
+.admin-program-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.admin-program-modal {
+  background: #181818;
+  width: 100%;
+  max-width: 600px;
+  padding: 30px;
+  border-radius: 12px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid #333;
+  color: #fff;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* MODAL HEADER */
+
+.admin-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.admin-modal-header span {
+  color: #ff6b00;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.admin-modal-header h2 {
+  margin: 8px 0;
+  color: #fff;
+}
+
+.admin-modal-header button {
+  background: #292929;
+  color: #fff;
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 6px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.admin-modal-header button:hover {
+  background: #ff6b00;
+}
+
+/* ==============================
+   FORM
+============================== */
+
+.admin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.admin-form-group label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #ddd;
+}
+
+.admin-form-group input,
+.admin-form-group select,
+.admin-form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #383838;
+  border-radius: 5px;
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+  background: #222;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.admin-form-group input::placeholder,
+.admin-form-group textarea::placeholder {
+  color: #888;
+}
+
+.admin-form-group input:focus,
+.admin-form-group select:focus,
+.admin-form-group textarea:focus {
+  border-color: #ff6b00;
+}
+
+.admin-form-group select option {
+  background: #222;
+  color: #fff;
+}
+
+.admin-form-group textarea {
+  resize: vertical;
+}
+
+.admin-form-row {
+  display: flex;
+  gap: 15px;
+}
+
+/* ==============================
+   MODAL ACTIONS
+============================== */
+
+.admin-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.admin-cancel-btn {
+  padding: 13px 20px;
+  background: #333;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.admin-cancel-btn:hover {
+  background: #444;
+}
+
+/* ==============================
+   MESSAGES
+============================== */
+
+.admin-message {
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.admin-message.error {
+  background: rgba(230, 57, 53, 0.15);
+  color: #ff7777;
+  border: 1px solid rgba(230, 57, 53, 0.3);
+}
+
+.admin-message.success {
+  background: rgba(22, 163, 106, 0.15);
+  color: #39d98a;
+  border: 1px solid rgba(22, 163, 106, 0.3);
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+  .admin-programs {
+    padding: 20px 12px;
+  }
+
+  .admin-programs-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-programs-header h1 {
+    font-size: 23px;
+  }
+
+  .admin-program-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-program-toolbar {
+    flex-direction: column;
+  }
+
+  .admin-program-search {
+    width: auto;
+  }
+
+  .admin-form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .admin-program-modal {
+    padding: 20px;
+  }
+
+  .admin-program-table {
+    min-width: 850px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-programs-header h1 {
+    font-size: 21px;
+  }
+
+  .admin-stat-card {
+    padding: 16px;
+  }
+
+  .admin-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .admin-modal-actions button {
+    width: 100%;
+  }
+
+  .admin-add-program-btn {
+    width: 100%;
+  }
+
+  .admin-program-actions {
+    gap: 7px;
+  }
+
+  .admin-program-actions button {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px;
+  }
+
+  .admin-program-actions button.delete-btn {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+  }
+}

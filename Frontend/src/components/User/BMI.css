@@ -1,0 +1,930 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap");
+
+/* =================================
+   MAIN PAGE
+================================= */
+
+.bmi-page {
+  min-height: 100vh;
+  position: relative;
+  padding: 60px 0;
+  background: #080808;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  overflow: hidden;
+}
+
+.bmi-page * {
+  box-sizing: border-box;
+}
+
+.bmi-background {
+  position: absolute;
+  inset: 0;
+  background: url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800")
+    center / cover no-repeat;
+  filter: brightness(0.15);
+}
+
+.bmi-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.96));
+}
+
+.bmi-container {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 1250px;
+  margin: auto;
+}
+
+/* =================================
+   COMMON LABEL
+================================= */
+
+.bmi-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #ff6b00;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.bmi-hero {
+  min-height: 380px;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+  gap: 40px;
+  padding: 45px 55px;
+  background: linear-gradient(
+    120deg,
+    rgba(20, 20, 20, 0.98),
+    rgba(10, 10, 10, 0.9)
+  );
+  border: 1px solid #292929;
+  border-bottom: 3px solid #ff6b00;
+  margin-bottom: 35px;
+}
+
+.bmi-hero-content h1 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(50px, 6vw, 78px);
+  font-weight: 900;
+  line-height: 0.95;
+  margin: 22px 0;
+}
+
+.bmi-hero-content h1 span,
+.bmi-card-heading h2 span,
+.bmi-section-heading h2 span,
+.bmi-history-heading h2 span {
+  color: #ff6b00;
+}
+
+.bmi-hero-content > p {
+  max-width: 570px;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.bmi-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.bmi-hero-stats div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ccc;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.bmi-hero-stats svg {
+  color: #ff6b00;
+  font-size: 17px;
+}
+
+.bmi-hero-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.bmi-image-circle {
+  width: 190px;
+  height: 190px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ff6b00;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 107, 0, 0.18),
+    rgba(255, 107, 0, 0.02)
+  );
+  box-shadow: 0 0 45px rgba(255, 107, 0, 0.15);
+}
+
+.bmi-image-circle svg {
+  color: #ff6b00;
+  font-size: 75px;
+}
+
+.bmi-hero-image > span {
+  color: #ff6b00;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+/* =================================
+   MAIN GRID
+================================= */
+
+.bmi-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-bottom: 65px;
+}
+
+/* =================================
+   CALCULATOR CARD
+================================= */
+
+.bmi-calculator-card,
+.bmi-result-card {
+  padding: 38px;
+  background: #111;
+  border: 1px solid #292929;
+  transition: 0.3s;
+}
+
+.bmi-calculator-card:hover,
+.bmi-result-card:hover {
+  border-color: rgba(255, 107, 0, 0.5);
+}
+
+.bmi-card-heading {
+  margin-bottom: 35px;
+}
+
+.bmi-card-heading h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 43px;
+  font-weight: 900;
+  line-height: 0.95;
+  margin: 16px 0;
+}
+
+.bmi-card-heading > p {
+  color: #888;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* =================================
+   INPUTS
+================================= */
+
+.bmi-input-group {
+  margin-bottom: 25px;
+}
+
+.bmi-input-group label {
+  display: block;
+  color: #ddd;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 11px;
+}
+
+.bmi-input-group label span {
+  color: #ff6b00;
+}
+
+.bmi-input-box {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  background: #191919;
+  border: 1px solid #333;
+  transition: 0.3s;
+}
+
+.bmi-input-box:focus-within {
+  border-color: #ff6b00;
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.09);
+}
+
+.bmi-input-box > svg {
+  color: #ff6b00;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.bmi-input-box input {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.bmi-input-box input::placeholder {
+  color: #666;
+}
+
+.bmi-input-unit {
+  color: #ff6b00;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+/* =================================
+   ERROR
+================================= */
+
+.bmi-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  margin-bottom: 20px;
+  background: rgba(255, 60, 60, 0.1);
+  border: 1px solid rgba(255, 60, 60, 0.4);
+  color: #ff8585;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* =================================
+   BUTTON
+================================= */
+
+.bmi-submit-btn {
+  width: 100%;
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  background: #ff6b00;
+  border: 1px solid #ff6b00;
+  color: #fff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.bmi-submit-btn:hover {
+  background: transparent;
+  color: #ff6b00;
+  box-shadow: 0 0 20px rgba(255, 107, 0, 0.15);
+}
+
+.bmi-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bmi-submit-btn svg {
+  transition: 0.3s;
+}
+
+.bmi-submit-btn:hover svg {
+  transform: translateX(5px);
+}
+
+/* =================================
+   CARD FOOTER
+================================= */
+
+.bmi-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 22px;
+  margin-top: 25px;
+  border-top: 1px solid #292929;
+  color: #777;
+  font-size: 9px;
+}
+
+.bmi-card-footer svg {
+  color: #ff6b00;
+}
+
+/* =================================
+   RESULT CARD
+================================= */
+
+.bmi-result-card {
+  min-height: 530px;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(255, 107, 0, 0.09),
+      transparent 50%
+    ),
+    #111;
+}
+
+.bmi-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bmi-result-header > svg {
+  color: #ff6b00;
+  font-size: 22px;
+}
+
+/* EMPTY RESULT */
+
+.bmi-empty-result {
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.bmi-empty-icon {
+  width: 100px;
+  height: 100px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ff6b00;
+  border-radius: 50%;
+  background: rgba(255, 107, 0, 0.07);
+  margin-bottom: 25px;
+}
+
+.bmi-empty-icon svg {
+  color: #ff6b00;
+  font-size: 40px;
+}
+
+.bmi-empty-result h3 {
+  max-width: 260px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.bmi-empty-result p {
+  max-width: 300px;
+  color: #888;
+  font-size: 10px;
+  line-height: 2;
+}
+
+/* RESULT CONTENT */
+
+.bmi-result-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 25px;
+}
+
+/* SCORE CIRCLE */
+
+.bmi-score-circle {
+  width: 175px;
+  height: 175px;
+  display: grid;
+  place-items: center;
+  border: 5px solid #ff6b00;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 107, 0, 0.17),
+    rgba(255, 107, 0, 0.02)
+  );
+  box-shadow:
+    0 0 20px rgba(255, 107, 0, 0.12),
+    inset 0 0 20px rgba(255, 107, 0, 0.08);
+}
+
+.bmi-score-circle > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bmi-score {
+  color: #ff6b00;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 55px;
+  font-weight: 900;
+}
+
+.bmi-score-circle small {
+  color: #aaa;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* CATEGORY */
+
+.bmi-category {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.bmi-result-description {
+  color: #999;
+  font-size: 10px;
+  line-height: 1.8;
+  text-align: center;
+  margin: 10px 0 25px;
+}
+
+/* RESULT DETAILS */
+
+.bmi-result-details {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.bmi-result-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+  background: #191919;
+  border: 1px solid #333;
+}
+
+.bmi-result-details span {
+  color: #777;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.bmi-result-details strong {
+  color: #fff;
+  font-size: 13px;
+}
+
+/* =================================
+   BMI RANGE
+================================= */
+
+.bmi-range-section {
+  width: 100%;
+  margin-top: 27px;
+}
+
+.bmi-range-section h4 {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.bmi-range-bar {
+  display: flex;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 10px;
+  gap: 3px;
+}
+
+.bmi-range-bar span {
+  flex: 1;
+}
+
+.range-underweight {
+  background: #60a5fa;
+}
+
+.range-normal {
+  background: #22c55e;
+}
+
+.range-overweight {
+  background: #f59e0b;
+}
+
+.range-obese {
+  background: #ef4444;
+}
+
+.bmi-range-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 9px;
+}
+
+.bmi-range-labels span {
+  color: #888;
+  font-size: 8px;
+}
+
+.bmi-range-section > p {
+  color: #666;
+  font-size: 9px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+/* =================================
+   CATEGORY INFORMATION
+================================= */
+
+.bmi-information {
+  margin-bottom: 70px;
+}
+
+.bmi-section-heading {
+  margin-bottom: 25px;
+}
+
+.bmi-section-heading h2,
+.bmi-history-heading h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+  margin-top: 10px;
+}
+
+.bmi-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.bmi-category-card {
+  min-height: 155px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px;
+  background: #111;
+  border: 1px solid #292929;
+  transition: 0.3s;
+}
+
+.bmi-category-card:hover {
+  transform: translateY(-5px);
+  border-color: #ff6b00;
+}
+
+.bmi-category-card > span {
+  position: absolute;
+  top: 13px;
+  right: 15px;
+  color: #555;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.bmi-category-card h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.bmi-category-card strong {
+  font-size: 11px;
+}
+
+.underweight h3,
+.underweight strong {
+  color: #60a5fa;
+}
+
+.normal h3,
+.normal strong {
+  color: #22c55e;
+}
+
+.overweight h3,
+.overweight strong {
+  color: #f59e0b;
+}
+
+.obese h3,
+.obese strong {
+  color: #ef4444;
+}
+
+/* =================================
+   HISTORY SECTION
+================================= */
+
+.bmi-history-section {
+  padding: 35px;
+  background: #111;
+  border: 1px solid #292929;
+  margin-bottom: 30px;
+}
+
+.bmi-history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.bmi-history-heading h2 {
+  margin-bottom: 0;
+}
+
+.bmi-history-heading > svg {
+  color: #ff6b00;
+  font-size: 30px;
+}
+
+.bmi-history-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.bmi-history-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.bmi-history-table th {
+  padding: 16px 12px;
+  background: #1b1b1b;
+  color: #ff6b00;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-align: left;
+}
+
+.bmi-history-table td {
+  padding: 18px 12px;
+  color: #bbb;
+  font-size: 10px;
+  border-bottom: 1px solid #292929;
+}
+
+.bmi-history-table tr:hover td {
+  background: rgba(255, 107, 0, 0.04);
+}
+
+.bmi-history-score {
+  color: #ff6b00 !important;
+  font-weight: 900;
+}
+
+.bmi-history-badge {
+  display: inline-block;
+  padding: 7px 10px;
+  font-size: 8px;
+  font-weight: 900;
+  border-radius: 3px;
+}
+
+.bmi-history-badge.underweight {
+  color: #60a5fa;
+  background: rgba(96, 165, 250, 0.12);
+}
+
+.bmi-history-badge.normal-weight {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.bmi-history-badge.overweight {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.bmi-history-badge.obese {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+/* EMPTY HISTORY */
+
+.bmi-history-empty {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #888;
+  gap: 12px;
+  font-size: 11px;
+}
+
+.bmi-history-empty svg {
+  color: #ff6b00;
+  font-size: 28px;
+}
+
+.bmi-history-empty h3 {
+  color: #ddd;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 23px;
+}
+
+.bmi-history-empty p {
+  max-width: 350px;
+  line-height: 1.8;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.bmi-footer-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px;
+  background: rgba(255, 107, 0, 0.05);
+  border-left: 3px solid #ff6b00;
+  margin-top: 25px;
+}
+
+.bmi-footer-note svg {
+  color: #ff6b00;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.bmi-footer-note p {
+  color: #888;
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 1000px) {
+  .bmi-container {
+    width: 94%;
+  }
+
+  .bmi-hero {
+    padding: 40px 30px;
+  }
+
+  .bmi-category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bmi-calculator-card,
+  .bmi-result-card {
+    padding: 28px;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 750px) {
+  .bmi-page {
+    padding: 25px 0;
+  }
+
+  .bmi-container {
+    width: 92%;
+  }
+
+  .bmi-hero {
+    grid-template-columns: 1fr;
+    padding: 35px 25px;
+    text-align: center;
+  }
+
+  .bmi-hero-content > p {
+    margin: auto;
+  }
+
+  .bmi-hero-content h1 {
+    font-size: 55px;
+  }
+
+  .bmi-hero-stats {
+    justify-content: center;
+  }
+
+  .bmi-hero-image {
+    display: none;
+  }
+
+  .bmi-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bmi-result-card {
+    min-height: 500px;
+  }
+
+  .bmi-history-section {
+    padding: 25px 18px;
+  }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 480px) {
+  .bmi-hero {
+    padding: 30px 18px;
+  }
+
+  .bmi-hero-content h1 {
+    font-size: 45px;
+  }
+
+  .bmi-hero-stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .bmi-calculator-card,
+  .bmi-result-card {
+    padding: 23px 18px;
+  }
+
+  .bmi-card-heading h2 {
+    font-size: 37px;
+  }
+
+  .bmi-category-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .bmi-category-card {
+    min-height: 135px;
+    padding: 15px;
+  }
+
+  .bmi-category-card h3 {
+    font-size: 17px;
+  }
+
+  .bmi-section-heading h2,
+  .bmi-history-heading h2 {
+    font-size: 35px;
+  }
+
+  .bmi-score-circle {
+    width: 150px;
+    height: 150px;
+  }
+
+  .bmi-score {
+    font-size: 47px;
+  }
+}

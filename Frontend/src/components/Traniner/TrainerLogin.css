@@ -1,0 +1,265 @@
+/* MAIN PAGE */
+
+.trainer-login-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #080808;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* BACKGROUND EFFECT */
+
+.trainer-login-page::before {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: #ff6b00;
+  filter: blur(180px);
+  opacity: 0.12;
+  top: -150px;
+  left: -100px;
+}
+
+.trainer-login-page::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: #ff6b00;
+  filter: blur(180px);
+  opacity: 0.1;
+  bottom: -150px;
+  right: -100px;
+}
+
+/* LOGIN CARD */
+
+.trainer-login-card {
+  width: 100%;
+  max-width: 440px;
+  background: #141414;
+  border: 1px solid #292929;
+  border-radius: 18px;
+  padding: 45px 38px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* LOGO */
+
+.trainer-login-logo {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.trainer-logo-icon {
+  width: 65px;
+  height: 65px;
+  background: #ff6b00;
+  color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 15px;
+  font-size: 28px;
+  margin: 0 auto 15px;
+}
+
+.trainer-login-logo h2 {
+  color: #fff;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.trainer-login-logo h2 span {
+  color: #ff6b00;
+}
+
+.trainer-login-logo p {
+  color: #ff6b00;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+/* HEADING */
+
+.trainer-login-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.trainer-login-heading h1 {
+  color: #fff;
+  font-size: 29px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.trainer-login-heading p {
+  color: #888;
+  font-size: 13px;
+}
+
+/* INPUT GROUP */
+
+.trainer-input-group {
+  margin-bottom: 23px;
+}
+
+.trainer-input-group label {
+  display: block;
+  color: #ddd;
+  font-size: 13px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* INPUT WRAPPER */
+
+.trainer-input-wrapper {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  background: #202020;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 0 15px;
+  transition: 0.3s;
+}
+
+.trainer-input-wrapper:focus-within {
+  border-color: #ff6b00;
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
+}
+
+.trainer-input-wrapper > i:first-child {
+  color: #ff6b00;
+  font-size: 15px;
+  margin-right: 12px;
+}
+
+.trainer-input-wrapper input {
+  flex: 1;
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 14px;
+}
+
+.trainer-input-wrapper input::placeholder {
+  color: #666;
+}
+
+.password-toggle {
+  color: #888;
+  cursor: pointer;
+  margin-left: 10px;
+  transition: 0.3s;
+}
+
+.password-toggle:hover {
+  color: #ff6b00;
+}
+
+/* ERROR */
+
+.trainer-login-error {
+  background: rgba(255, 50, 50, 0.1);
+  border: 1px solid rgba(255, 50, 50, 0.3);
+  color: #ff6666;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.trainer-login-error i {
+  margin-right: 8px;
+}
+
+/* LOGIN BUTTON */
+
+.trainer-login-btn {
+  width: 100%;
+  height: 52px;
+  background: #ff6b00;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.trainer-login-btn:hover {
+  background: #ff8126;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(255, 107, 0, 0.25);
+}
+
+.trainer-login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* FOOTER */
+
+.trainer-login-footer {
+  border-top: 1px solid #292929;
+  margin-top: 32px;
+  padding-top: 22px;
+  text-align: center;
+}
+
+.trainer-login-footer p {
+  color: #ff6b00;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.trainer-login-footer p i {
+  margin-right: 7px;
+}
+
+.trainer-login-footer span {
+  color: #666;
+  font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+  .trainer-login-page {
+    padding: 15px;
+  }
+
+  .trainer-login-card {
+    padding: 35px 23px;
+  }
+
+  .trainer-login-heading h1 {
+    font-size: 25px;
+  }
+}

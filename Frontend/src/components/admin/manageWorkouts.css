@@ -1,0 +1,346 @@
+/* =====================================
+   MANAGE WORKOUTS - BLACK & ORANGE
+===================================== */
+
+.manage-workouts-page {
+  padding: 30px;
+  background: #0b0b0b;
+  min-height: 100vh;
+  color: #ffffff;
+}
+
+/* HEADER */
+
+.manage-workouts-header {
+  margin-bottom: 30px;
+}
+
+.manage-workouts-header span {
+  color: #ff6b00;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.manage-workouts-header h1 {
+  font-size: 32px;
+  margin: 10px 0;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.manage-workouts-header p {
+  color: #999999;
+  font-size: 14px;
+}
+
+/* CARDS */
+
+.workout-form-card,
+.workout-list-card {
+  background: #171717;
+  padding: 28px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+  border: 1px solid #292929;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  transition: 0.3s ease;
+}
+
+.workout-form-card:hover,
+.workout-list-card:hover {
+  border-color: rgba(255, 107, 0, 0.4);
+}
+
+/* CARD HEADINGS */
+
+.workout-form-card h2,
+.workout-list-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.workout-form-card h2 svg,
+.workout-list-card h2 svg {
+  color: #ff6b00;
+  font-size: 20px;
+}
+
+/* FORM GRID */
+
+.workout-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.workout-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.workout-form-group label {
+  font-weight: 600;
+  color: #e0e0e0;
+  font-size: 14px;
+}
+
+/* INPUTS */
+
+.workout-form-group input,
+.workout-form-group select {
+  padding: 14px;
+  border: 1px solid #383838;
+  background: #101010;
+  color: #ffffff;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  width: 100%;
+  transition: 0.3s ease;
+  color-scheme: dark;
+}
+
+.workout-form-group input:focus,
+.workout-form-group select:focus {
+  border-color: #ff6b00;
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.12);
+}
+
+.workout-form-group input::placeholder {
+  color: #777777;
+}
+
+.workout-form-group select option {
+  background: #171717;
+  color: #ffffff;
+}
+
+/* CREATE BUTTON */
+
+.create-workout-btn {
+  margin-top: 25px;
+  padding: 14px 25px;
+  border: none;
+  background: linear-gradient(135deg, #ff7900, #e65100);
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: 0.3s ease;
+}
+
+.create-workout-btn:hover {
+  background: linear-gradient(135deg, #ff8c00, #ff6b00);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255, 107, 0, 0.3);
+}
+
+.create-workout-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* TABLE CONTAINER */
+
+.workout-table-scroll {
+  overflow-x: auto;
+  border-radius: 8px;
+}
+
+.workout-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+/* TABLE HEADER */
+
+.workout-admin-table th {
+  padding: 17px 16px;
+  text-align: left;
+  background: #222222;
+  color: #ff7900;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #383838;
+}
+
+/* TABLE BODY */
+
+.workout-admin-table td {
+  padding: 17px 16px;
+  text-align: left;
+  border-bottom: 1px solid #292929;
+  color: #dddddd;
+  font-size: 14px;
+}
+
+.workout-admin-table tbody tr {
+  transition: 0.25s ease;
+}
+
+.workout-admin-table tbody tr:hover {
+  background: #22201e;
+}
+
+.workout-admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* WORKOUT STATUS */
+
+.workout-status {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.workout-status.upcoming {
+  background: rgba(255, 153, 0, 0.15);
+  color: #ffae42;
+  border: 1px solid rgba(255, 153, 0, 0.3);
+}
+
+.workout-status.completed {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.workout-status.cancelled {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ff6b6b;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* ACTION BUTTONS */
+
+.workout-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.workout-actions button {
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  padding: 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.1);
+  transition: 0.3s ease;
+}
+
+.workout-actions button:hover {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.workout-actions .delete-workout-btn {
+  color: #ff6b6b;
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.workout-actions .delete-workout-btn:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* SUCCESS AND ERROR MESSAGES */
+
+.workout-message {
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.workout-message.error {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ff7373;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.workout-message.success {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+/* SCROLLBAR */
+
+.workout-table-scroll::-webkit-scrollbar {
+  height: 7px;
+}
+
+.workout-table-scroll::-webkit-scrollbar-track {
+  background: #171717;
+}
+
+.workout-table-scroll::-webkit-scrollbar-thumb {
+  background: #ff6b00;
+  border-radius: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .manage-workouts-page {
+    padding: 16px;
+  }
+
+  .manage-workouts-header h1 {
+    font-size: 25px;
+  }
+
+  .workout-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workout-form-card,
+  .workout-list-card {
+    padding: 18px;
+  }
+
+  .workout-form-card h2,
+  .workout-list-card h2 {
+    font-size: 18px;
+  }
+
+  .create-workout-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .manage-workouts-page {
+    padding: 12px;
+  }
+
+  .manage-workouts-header h1 {
+    font-size: 22px;
+  }
+
+  .workout-form-card,
+  .workout-list-card {
+    padding: 15px;
+  }
+}

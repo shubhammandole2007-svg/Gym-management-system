@@ -1,0 +1,841 @@
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.trainers-page {
+  background: #080808;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.trainers-page *,
+.trainers-page *::before,
+.trainers-page *::after {
+  box-sizing: border-box;
+}
+
+.trainers-page img {
+  display: block;
+  width: 100%;
+}
+
+.trainers-page a {
+  text-decoration: none;
+}
+
+.trainers-page button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* =========================================
+   COMMON LABEL
+========================================= */
+
+.trainers-label {
+  color: #fa6102;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.trainers-hero {
+  min-height: 410px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=1600")
+    center / cover no-repeat;
+  isolation: isolate;
+}
+
+.trainers-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.96),
+    rgba(0, 0, 0, 0.65),
+    rgba(0, 0, 0, 0.3)
+  );
+}
+
+.trainers-hero-content {
+  width: 86%;
+  max-width: 1350px;
+  margin: auto;
+  padding: 70px 0;
+}
+
+.trainers-hero-content > .trainers-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.trainers-hero h1 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(55px, 7vw, 85px);
+  font-weight: 900;
+  line-height: 0.95;
+  margin: 20px 0;
+}
+
+.trainers-hero h1 span {
+  color: #fa6102;
+}
+
+.trainers-hero-content > p {
+  max-width: 470px;
+  color: #ccc;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.trainers-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 30px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.trainers-breadcrumb a {
+  color: #fff;
+}
+
+.trainers-breadcrumb svg,
+.trainers-breadcrumb span {
+  color: #fa6102;
+}
+
+/* =========================================
+   INTRO SECTION
+========================================= */
+
+.trainers-intro {
+  padding: 85px 7% 55px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.trainers-intro h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(45px, 5vw, 65px);
+  line-height: 0.98;
+  margin-top: 15px;
+}
+
+.trainers-intro h2 span {
+  color: #fa6102;
+}
+
+.trainers-intro > p {
+  max-width: 480px;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 2;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.trainers-section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.trainers-section-heading h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(42px, 5vw, 62px);
+  margin: 15px 0;
+}
+
+.trainers-section-heading h2 span {
+  color: #fa6102;
+}
+
+.trainers-section-heading p {
+  color: #999;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   TRAINERS GRID
+========================================= */
+
+.trainers-list-section {
+  padding: 30px 7% 100px;
+}
+
+.trainers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 27px;
+  align-items: stretch;
+}
+
+/* =========================================
+   TRAINER CARD
+========================================= */
+
+.trainer-card {
+  min-width: 0;
+  background: #111;
+  border: 1px solid #292929;
+  overflow: hidden;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.trainer-card:hover {
+  border-color: #fa6102;
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(227, 38, 38, 0.12);
+}
+
+/* =========================================
+   TRAINER IMAGE
+========================================= */
+
+.trainer-image {
+  height: 330px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #1a1a1a;
+}
+
+.trainer-image > img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: brightness(0.8);
+  transition:
+    transform 0.6s ease,
+    filter 0.4s ease;
+}
+
+.trainer-card:hover .trainer-image > img {
+  transform: scale(1.07);
+  filter: brightness(0.95);
+}
+
+/* =========================================
+   SOCIAL ICONS
+========================================= */
+
+.trainer-socials {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  z-index: 2;
+}
+
+.trainer-socials a {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: rgba(17, 17, 17, 0.95);
+  color: #fff;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.trainer-socials a:hover {
+  background: #fa6102;
+  transform: translateX(-4px);
+}
+
+/* =========================================
+   EXPERIENCE
+========================================= */
+
+.trainer-experience {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: #fa6102;
+  padding: 12px 18px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  z-index: 2;
+}
+
+/* =========================================
+   TRAINER INFO
+========================================= */
+
+.trainer-info {
+  padding: 25px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.trainer-role {
+  color: #fa6102;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.trainer-info h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 29px;
+  font-weight: 800;
+  margin: 10px 0;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.trainer-specialty {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #ddd;
+  font-size: 10px;
+  margin-bottom: 15px;
+}
+
+.trainer-specialty svg {
+  color: #fa6102;
+  flex-shrink: 0;
+}
+
+.trainer-info > p {
+  color: #999;
+  font-size: 10px;
+  line-height: 1.9;
+  min-height: 58px;
+  margin-bottom: 15px;
+}
+
+.trainer-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #333;
+  margin-top: auto;
+  padding-top: 18px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  transition: 0.3s;
+}
+
+.trainer-contact svg {
+  color: #fa6102;
+  transition: transform 0.3s;
+}
+
+.trainer-contact:hover {
+  color: #fa6102;
+}
+
+.trainer-contact:hover svg {
+  transform: translateX(5px);
+}
+
+/* =========================================
+   LOADING / ERROR / EMPTY STATES
+========================================= */
+
+.trainers-message {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 260px;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #111;
+  border: 1px solid #292929;
+}
+
+.trainers-message > svg {
+  font-size: 45px;
+  color: #fa6102;
+  margin-bottom: 18px;
+}
+
+.trainers-message h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+.trainers-message p {
+  max-width: 450px;
+  color: #999;
+  font-size: 11px;
+  line-height: 1.9;
+  margin-bottom: 15px;
+}
+
+.trainers-message .loading-icon {
+  animation: trainerSpin 1.5s linear infinite;
+}
+
+.trainers-message .trainers-primary-btn {
+  margin-top: 10px;
+}
+
+@keyframes trainerSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   BENEFITS SECTION
+========================================= */
+
+.trainers-benefits {
+  padding: 100px 7%;
+  background: #111;
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.trainers-benefits-image {
+  height: 510px;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.trainers-benefits-image img {
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.8);
+  transition: transform 0.6s ease;
+}
+
+.trainers-benefits-image:hover img {
+  transform: scale(1.04);
+}
+
+.trainers-benefits-content h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(45px, 5vw, 65px);
+  line-height: 0.98;
+  margin: 17px 0;
+}
+
+.trainers-benefits-content h2 span {
+  color: #fa6102;
+}
+
+.trainers-benefits-content > p {
+  color: #999;
+  font-size: 11px;
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+
+.trainer-benefit {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.trainer-benefit > svg {
+  color: #fa6102;
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.trainer-benefit h3 {
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.trainer-benefit p {
+  font-size: 10px;
+  color: #999;
+  line-height: 1.7;
+}
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.trainers-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: #fa6102;
+  border: 1px solid #fa6102;
+  color: #fff;
+  padding: 16px 23px;
+  margin-top: 15px;
+  font-size: 10px;
+  font-weight: 800;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.trainers-primary-btn:hover {
+  background: transparent;
+  color: #fa6102;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   JOIN OUR TEAM
+========================================= */
+
+.trainers-join {
+  min-height: 420px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600")
+    center / cover no-repeat;
+  isolation: isolate;
+}
+
+.trainers-join-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.96),
+    rgba(0, 0, 0, 0.65),
+    rgba(0, 0, 0, 0.3)
+  );
+}
+
+.trainers-join-content {
+  width: 86%;
+  max-width: 1300px;
+  margin: auto;
+  padding: 75px 0;
+}
+
+.trainers-join-content h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(48px, 6vw, 75px);
+  line-height: 0.95;
+  margin: 17px 0;
+}
+
+.trainers-join-content h2 span {
+  color: #fa6102;
+}
+
+.trainers-join-content > p {
+  max-width: 470px;
+  color: #ccc;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 20px 0;
+}
+
+/* =========================================
+   FINAL CTA
+========================================= */
+
+.trainers-final-cta {
+  padding: 65px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: #fa6102;
+}
+
+.trainers-final-cta .trainers-label {
+  color: #fff;
+}
+
+.trainers-final-cta h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(30px, 4vw, 43px);
+  margin: 12px 0;
+}
+
+.trainers-final-cta h2 span {
+  color: #161616;
+}
+
+.trainers-final-cta p {
+  color: #f0dada;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.trainers-final-cta .trainers-primary-btn {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.trainers-final-cta .trainers-primary-btn:hover {
+  background: transparent;
+  color: #111;
+  border-color: #111;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 950px) {
+  .trainers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .trainers-benefits {
+    gap: 35px;
+    padding: 80px 5%;
+  }
+
+  .trainers-intro {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .trainers-image {
+    height: 300px;
+  }
+
+  .trainer-image {
+    height: 300px;
+  }
+
+  .trainers-benefits-image {
+    height: 430px;
+  }
+}
+
+/* =========================================
+   SMALL TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .trainers-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .trainers-intro > p {
+    max-width: 600px;
+  }
+
+  .trainers-benefits {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .trainers-benefits-image {
+    height: 400px;
+  }
+
+  .trainers-final-cta {
+    align-items: flex-start;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .trainers-hero {
+    min-height: 350px;
+    background-position: 60% center;
+  }
+
+  .trainers-hero h1 {
+    font-size: 55px;
+  }
+
+  .trainers-hero-content {
+    width: 90%;
+  }
+
+  .trainers-hero-content > p {
+    max-width: 100%;
+  }
+
+  .trainers-intro {
+    padding: 60px 6% 35px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .trainers-intro h2 {
+    font-size: 48px;
+  }
+
+  .trainers-section-heading {
+    margin-bottom: 30px;
+  }
+
+  .trainers-section-heading h2 {
+    font-size: 43px;
+  }
+
+  .trainers-list-section {
+    padding: 30px 6% 65px;
+  }
+
+  .trainers-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .trainer-image {
+    height: 350px;
+  }
+
+  .trainer-info {
+    padding: 23px 20px;
+  }
+
+  .trainer-info h3 {
+    font-size: 28px;
+  }
+
+  .trainers-message {
+    min-height: 220px;
+    padding: 40px 15px;
+  }
+
+  .trainers-benefits {
+    grid-template-columns: 1fr;
+    padding: 65px 6%;
+    gap: 35px;
+  }
+
+  .trainers-benefits-image {
+    height: 340px;
+  }
+
+  .trainers-benefits-content h2 {
+    font-size: 48px;
+  }
+
+  .trainers-join {
+    min-height: 370px;
+    background-position: 60% center;
+  }
+
+  .trainers-join-content {
+    width: 90%;
+  }
+
+  .trainers-join-content h2 {
+    font-size: 48px;
+  }
+
+  .trainers-final-cta {
+    padding: 50px 6%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .trainers-final-cta h2 {
+    font-size: 34px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .trainers-hero h1 {
+    font-size: 46px;
+  }
+
+  .trainers-intro h2,
+  .trainers-benefits-content h2 {
+    font-size: 42px;
+  }
+
+  .trainer-image {
+    height: 300px;
+  }
+
+  .trainers-join-content h2 {
+    font-size: 42px;
+  }
+
+  .trainers-final-cta h2 {
+    font-size: 29px;
+  }
+
+  .trainers-primary-btn {
+    padding: 14px 17px;
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.trainers-page a:focus-visible,
+.trainers-page button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trainers-page *,
+  .trainers-page *::before,
+  .trainers-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

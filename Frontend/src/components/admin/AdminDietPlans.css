@@ -1,0 +1,445 @@
+.admin-diet-page {
+  min-height: 100vh;
+  padding: 35px;
+  background: #101010;
+  color: #fff;
+}
+
+.admin-diet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.admin-diet-subtitle {
+  color: #ff7900;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.admin-diet-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  font-size: 30px;
+}
+
+.admin-diet-header h1 svg {
+  color: #ff7900;
+}
+
+.admin-diet-header p {
+  color: #aaa;
+  margin: 0;
+}
+
+.admin-diet-refresh,
+.admin-diet-view-btn {
+  border: none;
+  background: #ff7900;
+  color: #fff;
+  padding: 11px 17px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-diet-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-diet-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.admin-diet-stat-card {
+  background: #1b1b1b;
+  border: 1px solid #303030;
+  padding: 22px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.admin-diet-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: rgba(255, 121, 0, 0.13);
+  color: #ff7900;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 21px;
+}
+
+.admin-diet-stat-card span {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.admin-diet-stat-card h2 {
+  margin: 6px 0 0;
+  font-size: 25px;
+}
+
+.admin-diet-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.admin-diet-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 380px;
+  max-width: 100%;
+  background: #1b1b1b;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 0 14px;
+  color: #ff7900;
+}
+
+.admin-diet-search input {
+  width: 100%;
+  padding: 13px 0;
+  background: transparent;
+  color: #fff;
+  border: none;
+  outline: none;
+}
+
+.admin-diet-search input::placeholder {
+  color: #888;
+}
+
+.admin-diet-count {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.admin-diet-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: #1b1b1b;
+  border: 1px solid #303030;
+  border-radius: 12px;
+}
+
+.admin-diet-table {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: collapse;
+}
+
+.admin-diet-table th {
+  text-align: left;
+  padding: 17px 15px;
+  color: #ff7900;
+  background: #222;
+  font-size: 12px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.admin-diet-table td {
+  padding: 16px 15px;
+  border-top: 1px solid #303030;
+  font-size: 13px;
+  color: #ddd;
+}
+
+.admin-diet-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-diet-avatar {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: #333;
+  color: #ff7900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-diet-person strong,
+.admin-diet-person span {
+  display: block;
+}
+
+.admin-diet-person strong {
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.admin-diet-person span {
+  color: #999;
+  font-size: 11px;
+}
+
+.admin-diet-trainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-diet-trainer svg {
+  color: #ff7900;
+}
+
+.admin-diet-goal {
+  background: rgba(255, 121, 0, 0.12);
+  color: #ff9a40;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.admin-diet-view-btn {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.admin-diet-message,
+.admin-diet-empty,
+.admin-diet-error {
+  background: #1b1b1b;
+  border: 1px solid #303030;
+  padding: 45px 20px;
+  text-align: center;
+  border-radius: 12px;
+  color: #aaa;
+}
+
+.admin-diet-empty svg {
+  color: #ff7900;
+  font-size: 35px;
+}
+
+.admin-diet-empty h3 {
+  color: #fff;
+}
+
+.admin-diet-error {
+  color: #ff7777;
+}
+
+.admin-diet-error button {
+  display: block;
+  margin: 15px auto 0;
+  padding: 9px 16px;
+  background: #ff7900;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.admin-diet-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.admin-diet-modal {
+  width: 700px;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #1b1b1b;
+  border: 1px solid #444;
+  border-radius: 13px;
+}
+
+.admin-diet-modal-header {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #333;
+}
+
+.admin-diet-modal-header span {
+  color: #ff7900;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.admin-diet-modal-header h2 {
+  margin: 7px 0 0;
+}
+
+.admin-diet-modal-header button {
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.admin-diet-modal-body {
+  padding: 22px;
+}
+
+.admin-diet-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.admin-diet-detail-grid div {
+  padding: 14px;
+  background: #252525;
+  border-radius: 8px;
+}
+
+.admin-diet-detail-grid span,
+.admin-diet-detail-grid strong {
+  display: block;
+}
+
+.admin-diet-detail-grid span {
+  color: #999;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.admin-diet-detail-grid strong {
+  color: #fff;
+}
+
+.admin-diet-section {
+  margin-top: 25px;
+}
+
+.admin-diet-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #ff7900;
+  font-size: 16px;
+  margin-bottom: 13px;
+}
+
+.admin-diet-meal,
+.admin-diet-supplement {
+  background: #252525;
+  border: 1px solid #333;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.admin-diet-meal > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.admin-diet-meal > div:first-child span,
+.admin-diet-supplement > span {
+  color: #ff9a40;
+  font-size: 12px;
+}
+
+.admin-diet-meal p,
+.admin-diet-supplement p {
+  color: #bbb;
+  font-size: 13px;
+}
+
+.admin-diet-meal-nutrition {
+  display: flex;
+  gap: 15px;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.admin-diet-no-data {
+  color: #999;
+  font-size: 13px;
+}
+
+.admin-diet-note {
+  background: #252525;
+  padding: 15px;
+  border-radius: 8px;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.admin-diet-updated {
+  color: #888;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+.admin-diet-modal-footer {
+  padding: 15px 22px;
+  border-top: 1px solid #333;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.admin-diet-modal-footer button {
+  background: #ff7900;
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .admin-diet-page {
+    padding: 20px 14px;
+  }
+
+  .admin-diet-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-diet-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-diet-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-diet-search {
+    width: 100%;
+  }
+
+  .admin-diet-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
